@@ -12,6 +12,8 @@ const zh: Messages = {
   'count.notes.other': '{count} 篇笔记',
   'count.words.one': '1 个词',
   'count.words.other': '{count} 个词',
+  'count.tasks.one': '1 个未完成任务',
+  'count.tasks.other': '{count} 个未完成任务',
   'count.files.one': '1 个文件',
   'count.files.other': '{count} 个文件',
   'count.subfolders.one': '1 个子文件夹',
@@ -37,6 +39,7 @@ const zh: Messages = {
   'mode.files': '所有文件',
   'mode.custom': '具有这些扩展名的文件',
   'mode.words': '笔记中的词数',
+  'mode.tasks': '笔记中的未完成任务',
   'mode.size': '文件大小',
 
   // Settings

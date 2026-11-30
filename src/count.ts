@@ -21,7 +21,7 @@ export interface TreeFolder extends TreeItem {
   children: TreeItem[];
 }
 
-export type CountMode = 'notes' | 'files' | 'custom' | 'words' | 'size';
+export type CountMode = 'notes' | 'files' | 'custom' | 'words' | 'size' | 'tasks';
 
 /** Words of a note if already known (see `WordCache`), otherwise undefined. */
 export type WordLookup = (file: TreeFile) => number | undefined;
@@ -29,7 +29,7 @@ export type WordLookup = (file: TreeFile) => number | undefined;
 export interface CountOptions {
   /**
    * Notes are Markdown files; `files` is everything; `custom` uses `extensions`.
-   * `words` adds up the words of the notes, `size` the bytes of every file.
+   * `words` adds up the words of the notes, `tasks` their open tasks, `size` the bytes of every file.
    */
   mode: CountMode;
   /** Extensions for `custom`, without the dot, lower case. */
@@ -95,6 +95,7 @@ export function fileCounts(extension: string, options: CountOptions): boolean {
   switch (options.mode) {
     case 'notes':
     case 'words':
+    case 'tasks':
       return ext === 'md';
     case 'files':
     case 'size':
@@ -180,7 +181,7 @@ export function countTree(
         own.files++;
         own.bytes += child.stat?.size ?? 0;
         if (options.mode === 'size') count.direct += child.stat?.size ?? 0;
-        else if (options.mode === 'words') {
+        else if (options.mode === 'words' || options.mode === 'tasks') {
           const n = words?.(child as TreeFile);
           if (n === undefined) {
             own.pending++;
@@ -229,7 +230,7 @@ export function formatCount(n: number, compact: boolean): string {
   return String(n);
 }
 
-type Noun = 'notes' | 'words' | 'files' | 'subfolders' | 'otherFiles';
+type Noun = 'notes' | 'words' | 'tasks' | 'files' | 'subfolders' | 'otherFiles';
 
 /** "1 note", "3 notes": the noun in the app's language. `shown` stands for `n` when it is written differently, as `1.2k`. */
 function amountOf(noun: Noun, n: number, shown = String(n)): string {
@@ -261,6 +262,7 @@ export function formatAmount(n: number, options: Pick<CountOptions, 'mode'>, com
 function nounFor(mode: CountMode): Noun {
   if (mode === 'notes') return 'notes';
   if (mode === 'words') return 'words';
+  if (mode === 'tasks') return 'tasks';
   return 'files';
 }
 
@@ -282,10 +284,10 @@ export function describe(count: FolderCount, options: CountOptions): string {
   const parts: string[] = [];
   const tally = options.recursive ? count.totalTally : count.directTally;
   const where = (amount: string) => t(options.recursive ? 'tooltip.inTotal' : 'tooltip.directlyInside', { amount });
-  if (options.mode === 'words') {
-    parts.push(where(amountOf('words', shownCount(count, options.recursive))));
+  if (options.mode === 'words' || options.mode === 'tasks') {
+    parts.push(where(amountOf(options.mode, shownCount(count, options.recursive))));
     parts.push(amountOf('notes', tally.files));
-    parts.push(formatSize(tally.bytes));
+    if (options.mode === 'words') parts.push(formatSize(tally.bytes));
     if (tally.pending > 0) parts.push(t('tooltip.stillCounting', { notes: amountOf('notes', tally.pending) }));
   } else if (options.mode === 'size') {
     parts.push(where(formatSize(shownCount(count, options.recursive))));

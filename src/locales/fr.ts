@@ -12,6 +12,8 @@ const fr: Messages = {
   'count.notes.other': '{count} notes',
   'count.words.one': '1 mot',
   'count.words.other': '{count} mots',
+  'count.tasks.one': '1 tâche ouverte',
+  'count.tasks.other': '{count} tâches ouvertes',
   'count.files.one': '1 fichier',
   'count.files.other': '{count} fichiers',
   'count.subfolders.one': '1 sous-dossier',
@@ -38,6 +40,7 @@ const fr: Messages = {
   'mode.files': 'Tous les fichiers',
   'mode.custom': 'Fichiers avec ces extensions',
   'mode.words': 'Mots dans les notes',
+  'mode.tasks': 'Tâches ouvertes dans les notes',
   'mode.size': 'Taille des fichiers',
 
   // Settings

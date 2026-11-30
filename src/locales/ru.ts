@@ -12,6 +12,8 @@ const ru: Messages = {
   'count.notes.other': 'заметок: {count}',
   'count.words.one': 'слов: 1',
   'count.words.other': 'слов: {count}',
+  'count.tasks.one': 'открытых задач: 1',
+  'count.tasks.other': 'открытых задач: {count}',
   'count.files.one': 'файлов: 1',
   'count.files.other': 'файлов: {count}',
   'count.subfolders.one': 'вложенных папок: 1',
@@ -38,6 +40,7 @@ const ru: Messages = {
   'mode.files': 'Все файлы',
   'mode.custom': 'Файлы с этими расширениями',
   'mode.words': 'Слова в заметках',
+  'mode.tasks': 'Открытые задачи в заметках',
   'mode.size': 'Размер файлов',
 
   // Settings

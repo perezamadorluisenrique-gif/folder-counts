@@ -27,7 +27,7 @@ import {
 } from './src/count.ts';
 import type { CountMode, CountOptions, FolderCount, LegacySettings, TreeFile } from './src/count.ts';
 import { t } from './src/i18n.ts';
-import { WordCache, countWords } from './src/words.ts';
+import { WordCache, countOpenTasks, countWords } from './src/words.ts';
 import { moreDefinitions, renderMore } from './src/more-link.ts';
 
 interface FolderCountsSettings extends CountOptions {
@@ -75,6 +75,7 @@ const MODES: Record<CountMode, string> = {
   files: t('mode.files'),
   custom: t('mode.custom'),
   words: t('mode.words'),
+  tasks: t('mode.tasks'),
   size: t('mode.size'),
 };
 
@@ -103,6 +104,7 @@ export default class FolderCountsPlugin extends Plugin {
   private statusEl: HTMLElement | null = null;
   private enabled = true;
   private words = new WordCache();
+  private tasks = new WordCache();
   /** Notes whose words are not known yet; the background job drains it. */
   private pending: TreeFile[] = [];
   private wordsJobRunning = false;
@@ -156,18 +158,20 @@ export default class FolderCountsPlugin extends Plugin {
       this.registerEvent(
         this.app.vault.on('delete', (file) => {
           this.words.delete(file.path);
+          this.tasks.delete(file.path);
           this.scheduleRefresh();
         }),
       );
       this.registerEvent(
         this.app.vault.on('rename', (file, oldPath) => {
           this.words.rename(oldPath, file.path);
+          this.tasks.rename(oldPath, file.path);
           this.scheduleRefresh();
         }),
       );
       this.registerEvent(
         this.app.vault.on('modify', (file) => {
-          if (file instanceof TFile && (this.settings.mode === 'words' || this.settings.mode === 'size')) this.scheduleModifyRefresh();
+          if (file instanceof TFile && (this.settings.mode === 'words' || this.settings.mode === 'tasks' || this.settings.mode === 'size')) this.scheduleModifyRefresh();
         }),
       );
       // A file explorer opened later (or re-created by a workspace change) starts without badges.
@@ -209,6 +213,15 @@ export default class FolderCountsPlugin extends Plugin {
       .filter((view) => view.fileItems);
   }
 
+  /** Notes are read for their words or for their open tasks; each has its own memory. */
+  private reads(): WordCache {
+    return this.settings.mode === 'tasks' ? this.tasks : this.words;
+  }
+
+  private readsNotes(): boolean {
+    return this.settings.mode === 'words' || this.settings.mode === 'tasks';
+  }
+
   /** Count the whole vault in one pass, then draw. */
   refresh() {
     if (!this.enabled) return;
@@ -216,7 +229,7 @@ export default class FolderCountsPlugin extends Plugin {
     this.counts = countTree(
       this.app.vault.getRoot(),
       this.settings,
-      (file) => this.words.get(file.path, file.stat?.mtime ?? 0),
+      (file) => this.reads().get(file.path, file.stat?.mtime ?? 0),
       pending,
     );
     this.pending = pending;
@@ -235,17 +248,19 @@ export default class FolderCountsPlugin extends Plugin {
     if (this.wordsJobRunning) return;
     this.wordsJobRunning = true;
     try {
-      while (this.enabled && this.settings.mode === 'words' && this.pending.length > 0) {
+      while (this.enabled && this.readsNotes() && this.pending.length > 0) {
         const batch = this.pending.splice(0, WORD_BATCH);
         for (const item of batch) {
           const file = this.app.vault.getAbstractFileByPath(item.path);
           if (!(file instanceof TFile)) continue;
           const mtime = file.stat.mtime;
+          const cache = this.reads();
+          const measure = this.settings.mode === 'tasks' ? countOpenTasks : countWords;
           try {
-            this.words.set(file.path, mtime, countWords(await this.app.vault.cachedRead(file)));
+            cache.set(file.path, mtime, measure(await this.app.vault.cachedRead(file)));
           } catch {
             // Unreadable: remember it as empty until it changes, so it is not retried in a loop.
-            this.words.set(file.path, mtime, 0);
+            cache.set(file.path, mtime, 0);
           }
         }
         if (Date.now() - this.lastPaint > 400 && this.pending.length > 0) this.refresh();
@@ -255,7 +270,7 @@ export default class FolderCountsPlugin extends Plugin {
       this.wordsJobRunning = false;
     }
     // Whatever was read last, or changed on the way, goes up now.
-    if (this.enabled && this.settings.mode === 'words') this.refresh();
+    if (this.enabled && this.readsNotes()) this.refresh();
   }
 
   /** Put the current counts on every folder of every file explorer. */

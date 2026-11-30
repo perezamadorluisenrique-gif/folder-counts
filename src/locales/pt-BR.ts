@@ -12,6 +12,8 @@ const ptBR: Messages = {
   'count.notes.other': '{count} notas',
   'count.words.one': '1 palavra',
   'count.words.other': '{count} palavras',
+  'count.tasks.one': '1 tarefa aberta',
+  'count.tasks.other': '{count} tarefas abertas',
   'count.files.one': '1 arquivo',
   'count.files.other': '{count} arquivos',
   'count.subfolders.one': '1 subpasta',
@@ -38,6 +40,7 @@ const ptBR: Messages = {
   'mode.files': 'Todos os arquivos',
   'mode.custom': 'Arquivos com estas extensões',
   'mode.words': 'Palavras nas notas',
+  'mode.tasks': 'Tarefas abertas nas notas',
   'mode.size': 'Tamanho dos arquivos',
 
   // Settings
