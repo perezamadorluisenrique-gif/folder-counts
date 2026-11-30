@@ -14,6 +14,8 @@ const en = {
   'count.notes.other': '{count} notes',
   'count.words.one': '1 word',
   'count.words.other': '{count} words',
+  'count.tasks.one': '1 open task',
+  'count.tasks.other': '{count} open tasks',
   'count.files.one': '1 file',
   'count.files.other': '{count} files',
   'count.subfolders.one': '1 subfolder',
@@ -40,6 +42,7 @@ const en = {
   'mode.files': 'All files',
   'mode.custom': 'Files with these extensions',
   'mode.words': 'Words in notes',
+  'mode.tasks': 'Open tasks in notes',
   'mode.size': 'Size of files',
 
   // Settings

@@ -18,7 +18,7 @@ Works on desktop and mobile.
 
 | Setting | Default | What it does |
 |---|---|---|
-| What to count | Notes | Notes (Markdown files), all files, only the file types you list, the total words of your notes, or the total size of your files. |
+| What to count | Notes | Notes (Markdown files), all files, only the file types you list, the total words of your notes, the open tasks in your notes, or the total size of your files. |
 | Extensions | `md` | With "Files with these extensions": the types to count, such as `md, canvas, pdf`. |
 | Count everything except these | off | Turns the extension list into a list of types to skip. |
 | Include subfolders | on | Count everything below a folder, or only the files directly inside it. |
@@ -54,6 +54,15 @@ vault never stalls Obsidian. Numbers still being counted are shown in italics
 and fill in as the reading goes. Each note is read once and remembered until
 it changes. Editing a note updates its folder a moment after you pause.
 Size mode needs no reading at all.
+
+## Open tasks
+
+Choose **Open tasks in notes** under "What to count" and each folder shows how
+many unfinished checkboxes its notes hold (`- [ ]`, `- [/]`, `1. [ ]`). Done
+(`x`), cancelled (`-`) and moved (`>`) tasks and empty checkboxes do not count,
+and neither do checkboxes inside code blocks, comments or front matter. Handy
+for seeing which project folder still has work in it. Notes are read in the
+background, like words, and remembered until they change.
 
 ## Commands
 

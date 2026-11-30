@@ -12,6 +12,8 @@ const ja: Messages = {
   'count.notes.other': 'ノート {count} 件',
   'count.words.one': '1 語',
   'count.words.other': '{count} 語',
+  'count.tasks.one': '未完了タスク 1 件',
+  'count.tasks.other': '未完了タスク {count} 件',
   'count.files.one': 'ファイル 1 個',
   'count.files.other': 'ファイル {count} 個',
   'count.subfolders.one': 'サブフォルダ 1 個',
@@ -37,6 +39,7 @@ const ja: Messages = {
   'mode.files': 'すべてのファイル',
   'mode.custom': 'これらの拡張子のファイル',
   'mode.words': 'ノート内の語数',
+  'mode.tasks': 'ノート内の未完了タスク',
   'mode.size': 'ファイルのサイズ',
 
   // Settings

@@ -149,3 +149,15 @@ test('notes mode is unchanged by the new fields', () => {
   assert.equal(c.get('/')?.total, 3);
   assert.equal(describe(c.get('A')!, opts({})), '2 notes in total · 1 directly inside · 1 subfolder · 1 other file');
 });
+
+test('countOpenTasks counts unfinished checkboxes and skips code, comments and front matter', async () => {
+  const { countOpenTasks } = await import('../src/words.ts');
+  const note = '---\ntags: [x]\n---\n- [ ] a\n  - [/] b\n- [x] done\n- [-] cancelled\n- [>] moved\n1. [ ] c\n* [ ]\n- [ ] \n```\n- [ ] in code\n```\n%% - [ ] hidden %%\nplain [ ] text';
+  assert.equal(countOpenTasks(note), 3);
+  assert.equal(countOpenTasks(''), 0);
+});
+
+test('tasks mode adds up open tasks per folder like words', () => {
+  const c = countTree(vault, opts({ mode: 'tasks' }), (f) => (f.path.endsWith('.md') ? 2 : undefined));
+  assert.equal(c.get('/')!.total, 2 * [...JSON.stringify(vault).matchAll(/\.md"/g)].length);
+});

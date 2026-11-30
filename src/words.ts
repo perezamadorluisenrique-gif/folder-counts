@@ -97,3 +97,18 @@ export class WordCache {
     return this.entries.size;
   }
 }
+
+/**
+ * Open tasks in a Markdown note: checkboxes (`- [ ]`, `* [/]`, `1. [ ]`) that are not finished. Done (`x`),
+ * cancelled (`-`) and moved (`>`) do not count; any other character, such as `/` or `?`, is still open.
+ * Front matter, fenced code and `%%comments%%` are skipped.
+ */
+export function countOpenTasks(markdown: string): number {
+  const text = stripComments(stripFencedCode(stripFrontMatter(markdown)));
+  let n = 0;
+  for (const line of text.split('\n')) {
+    const m = /^\s*(?:[-*+]|\d+[.)])[ \t]+\[(.)\][ \t]+\S/u.exec(line.replace(/\r$/, ''));
+    if (m && !'xX->'.includes(m[1])) n++;
+  }
+  return n;
+}

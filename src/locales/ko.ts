@@ -12,6 +12,8 @@ const ko: Messages = {
   'count.notes.other': '노트 {count}개',
   'count.words.one': '단어 1개',
   'count.words.other': '단어 {count}개',
+  'count.tasks.one': '미완료 작업 1개',
+  'count.tasks.other': '미완료 작업 {count}개',
   'count.files.one': '파일 1개',
   'count.files.other': '파일 {count}개',
   'count.subfolders.one': '하위 폴더 1개',
@@ -37,6 +39,7 @@ const ko: Messages = {
   'mode.files': '모든 파일',
   'mode.custom': '이 확장자를 가진 파일',
   'mode.words': '노트의 단어 수',
+  'mode.tasks': '노트의 미완료 작업',
   'mode.size': '파일 크기',
 
   // Settings
