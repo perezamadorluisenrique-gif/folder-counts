@@ -4,6 +4,10 @@ The release workflow uses the section named after the version being released
 as the release description, so every version needs one. `npm version <x.y.z>`
 renames the `Unreleased` heading below to that version.
 
+## 0.4.1
+
+- Settings: a last row in the list of other plugins opens my shop. This plugin stays free and has no paid version.
+
 ## 0.4.0
 
 - New "Open tasks in notes" option under "What to count": each folder shows how many unfinished tasks its notes hold. Done, cancelled and moved tasks, code blocks and comments are skipped.

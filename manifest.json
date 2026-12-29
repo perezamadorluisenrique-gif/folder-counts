@@ -1,9 +1,9 @@
 {
   "id": "folder-counts",
   "name": "Folder Counts",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "minAppVersion": "1.4.4",
-  "description": "Show how many notes or files each folder holds in the file explorer, with a vault total, file type filters and folder exclusions.",
+  "description": "See how many notes each folder holds, right in the file explorer, from the moment you install it. Or count words, open tasks or size instead. Leave folders out, hide zeros, and bring your settings from File Explorer Note Count.",
   "author": "Siulved54",
   "authorUrl": "https://github.com/perezamadorluisenrique-gif",
   "isDesktopOnly": false
